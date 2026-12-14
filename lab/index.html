@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab · Devansh Shah</title>
+<meta name="description" content="Tools and studies from the studio.">
+<style>
+@font-face { font-family: 'Realtime Stencil'; src: url('/fonts/RealtimeStencilRounded-Semibold.otf') format('opentype'); font-weight: 600; font-style: normal; font-display: swap; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
+:root { --foreground:#111111; --muted-foreground:#888888; --border:#E8E5E0; --well:#D8D4CF; --bg:#F1F0EF; --font-mono:'Realtime Stencil', ui-monospace, monospace; }
+body { font-family: 'Realtime Stencil', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; line-height: 1.7; color: #111111; background-color: #F1F0EF; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.site-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.topnav { width: 100%; border-bottom: 1px solid #E8E5E0; }
+.topnav-inner { max-width: 1400px; margin: 0 auto; padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; }
+.topnav .logo { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; }
+.topnav .nav-links { display: flex; gap: 32px; }
+.topnav .nav-links a { font-size: 13px; position: relative; }
+.topnav .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background-color: #111111; transition: width 0.2s ease; }
+.topnav .nav-links a:hover::after, .topnav .nav-links a.active::after { width: 100%; }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0; width: 24px; height: 18px; }
+.hamburger span { display: block; width: 100%; height: 2px; background-color: #111111; margin-bottom: 5px; }
+.mobile-nav { display: none; position: fixed; inset: 0; background-color: #F1F0EF; z-index: 150; flex-direction: column; justify-content: center; align-items: center; gap: 30px; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+.mobile-nav.active { opacity: 1; visibility: visible; }
+.mobile-nav a { font-size: 24px; }
+.main-content { flex: 1; width: 100%; max-width: 1400px; margin: 0 auto; padding: 48px 40px; }
+footer { width: 100%; border-top: 1px solid #E8E5E0; font-size: 12px; color: #888888; }
+.footer-inner { max-width: 1400px; margin: 0 auto; padding: 32px 40px; display: flex; justify-content: space-between; }
+@media (max-width: 900px) {
+  .topnav .nav-links { display: none; } .hamburger { display: block; } .mobile-nav { display: flex; }
+  .topnav-inner, .footer-inner { padding-left: 20px; padding-right: 20px; } .main-content { padding: 32px 20px; }
+}
+.lab-head { margin-bottom:32px; }
+.lab-head h1 { font-family: Helvetica, Arial, sans-serif; font-size:16px; font-weight:400; margin-bottom:4px; }
+.lab-head p { font-size:13px; color:#888; max-width:520px; }
+.lab-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.lab-item { display:block; }
+.lab-thumb { position:relative; width:100%; padding-bottom:100%; background:#FBF9F1; overflow:hidden; margin-bottom:10px; }
+.lab-thumb span { position:absolute; left:18%; top:13%; width:150%; height:150%; transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle, #f6a200 0%, #fcc63a 30%, rgba(251,231,166,.85) 55%, rgba(251,231,166,0) 70%); transition:transform .3s ease; }
+.lab-item:hover .lab-thumb span { transform:translate(-50%,-50%) scale(1.04); }
+.lab-item .t { font-size:13px; } .lab-item .s { font-size:12px; color:#888; }
+@media (max-width: 900px) { .lab-grid { grid-template-columns:repeat(2,1fr); } }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KG1R8ZTR41"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KG1R8ZTR41');</script>
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="/index.html" class="logo">ODS</a>
+      <nav class="nav-links">
+        <a href="/products.html">Products</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/lab/" class="active">Lab</a>
+        <a href="/about.html">About</a>
+        <a href="/press.html">Press</a>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-nav">
+    <a href="/products.html">Products</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/lab/">Lab</a>
+    <a href="/about.html">About</a>
+    <a href="/press.html">Press</a>
+  </nav>
+  <main class="main-content">
+    <div class="lab-head">
+      <h1>Lab</h1>
+      <p>Tools and studies from the studio, made while designing the work.</p>
+    </div>
+    <div class="lab-grid">
+      <a href="/lab/touch-point-orb/" class="lab-item">
+        <div class="lab-thumb"><span></span></div>
+        <div class="t">Touch Point orb</div>
+        <div class="s">Light study</div>
+      </a>
+    </div>
+  </main>
+  <footer><div class="footer-inner"><span>devansh.ca</span><span>Toronto, Ontario</span></div></footer>
+</div>
+<script>document.querySelector('.hamburger').addEventListener('click',()=>document.querySelector('.mobile-nav').classList.toggle('active'));</script>
+
+</body>
+</html>
