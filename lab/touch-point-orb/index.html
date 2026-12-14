@@ -31,34 +31,39 @@ footer { width: 100%; border-top: 1px solid #E8E5E0; font-size: 12px; color: #88
   .topnav .nav-links { display: none; } .hamburger { display: block; } .mobile-nav { display: flex; }
   .topnav-inner, .footer-inner { padding-left: 20px; padding-right: 20px; } .main-content { padding: 32px 20px; }
 }
-.wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:start; }
-.stage { display:flex; flex-direction:column; gap:16px; }
+.wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:60px; align-items:start; }
 #view { display:block; width:100%; height:auto; aspect-ratio:4/5; background:#D8D4CF; }
-.side { position:sticky; top:100px; }
-.side h1 { font-family: Helvetica, Arial, sans-serif; font-size:24px; font-weight:400; margin-bottom:12px; }
-.lede { font-size:13px; color:#888; max-width:440px; margin-bottom:40px; }
+.side h1 { font-family: Helvetica, Arial, sans-serif; font-size:24px; font-weight:400; margin-bottom:24px; line-height:1.2; }
+#ctl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:40px; }
+.col { display:flex; flex-direction:column; gap:20px; }
+.sec h3 { font-size:13px; font-weight:600; color:#111; padding-top:12px; border-top:1px solid #E8E5E0; margin-bottom:4px; }
+.c { display:grid; grid-template-columns:88px minmax(0,1fr) 64px; column-gap:12px; align-items:center; height:30px; }
+.c label { font-size:12px; color:#888; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.c input[type=range] { width:100%; accent-color:#111; margin:0; }
+.c input[type=color] { width:100%; height:22px; border:1px solid #E8E5E0; background:none; padding:2px; cursor:pointer; }
+.c output { font-size:12px; text-align:left; white-space:nowrap; }
+.sec.live, .c.live { display:none; }
+.mode-live .sec.live { display:block; } .mode-live .c.live { display:grid; } .mode-live .sec.script { display:none; }
+.bar { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:24px; padding-top:16px; border-top:1px solid #E8E5E0; }
 .row { display:flex; gap:8px; flex-wrap:wrap; }
-button { font:inherit; font-size:13px; color:#111; background:transparent; border:1px solid #E8E5E0; border-radius:0; padding:8px 16px; cursor:pointer; }
+button { font:inherit; font-size:12px; color:#111; background:transparent; border:1px solid #E8E5E0; border-radius:0; padding:6px 12px; cursor:pointer; }
 button:hover { border-color:#111; }
 button.on { background:#111; color:#F1F0EF; border-color:#111; }
 button:focus-visible, input:focus-visible { outline:1px solid #111; outline-offset:2px; }
-#ctl { max-width:440px; }
-#ctl h3 { font-size:13px; font-weight:600; color:#111; margin:32px 0 8px; padding-top:16px; border-top:1px solid #E8E5E0; }
-#ctl h3:first-child { margin-top:0; }
-.c { display:grid; grid-template-columns:112px minmax(0,1fr) 72px; column-gap:16px; align-items:center; height:36px; }
-.c label { font-size:12px; color:#888; }
-.c input[type=range] { width:100%; accent-color:#111; margin:0; }
-.c input[type=color] { width:100%; height:24px; border:1px solid #E8E5E0; background:none; padding:2px; cursor:pointer; }
-.c output { font-size:12px; text-align:left; }
-.live { display:none; } #ctl h3.live { display:none; }
-.mode-live .live { display:grid; } .mode-live #ctl h3.live { display:block; } .mode-live .script { display:none; }
-.chart { margin-top:24px; }
-.chart canvas { display:block; width:100%; height:120px; }
-.legend { display:flex; gap:16px; font-size:11px; color:#888; margin-top:8px; flex-wrap:wrap; }
+.chart { margin-top:16px; }
+.chart canvas { display:block; width:100%; height:96px; }
+.legend { display:flex; gap:16px; font-size:11px; color:#888; margin-top:6px; flex-wrap:wrap; }
 .legend i { display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:6px; }
-#msg { font-size:12px; color:#888; min-height:20px; }
-#msg:empty { display:none; }
-@media (max-width: 900px) { .wrap { display:flex; flex-direction:column; gap:40px; } .side { display:contents; } .head { order:-1; } .head .lede { margin-bottom:0; } }
+#msg { margin-left:auto; }
+/* Wide screens: fit the whole tool in one screen. The preview's height follows the window. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  .main-content { padding-top:32px; padding-bottom:32px; }
+  .wrap { grid-template-columns:auto minmax(0,1fr); }
+  /* Height follows the window, but never so wide that the controls get less than 640px. */
+  #view { width:auto; height:min(calc(100vh - 81px - 64px), calc((min(100vw, 1400px) - 780px) * 1.25), 1000px); }
+}
+@media (max-width: 700px) { #ctl { grid-template-columns:minmax(0,1fr); row-gap:20px; } }
+@media (max-width: 1099px) { .wrap { grid-template-columns:minmax(0,1fr); gap:32px; } }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KG1R8ZTR41"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KG1R8ZTR41');</script>
@@ -88,29 +93,27 @@ button:focus-visible, input:focus-visible { outline:1px solid #111; outline-offs
   <main class="main-content">
     <div class="wrap" id="app">
       <div class="stage">
-        <canvas id="view" width="540" height="675" aria-label="Orb preview"></canvas>
-        <div class="row">
-          <button id="mScript" class="on">Scripted loop</button>
-          <button id="mLive">Live puck</button>
-          <button id="play">Pause</button>
-        </div>
-        <div class="row">
-          <button id="rec">Record loop</button>
-          <button id="png">Still PNG</button>
-          <button id="copy">Copy settings</button>
-        </div>
-        <div id="msg" role="status"></div>
-        <div class="chart">
-          <canvas id="tl" aria-label="Puck distance and brightness over the loop"></canvas>
-          <div class="legend"><span><i style="background:#888"></i>Puck distance</span><span><i style="background:#f0a400"></i>Light</span><span>Drag to scrub</span></div>
-        </div>
+        <canvas id="view" width="720" height="900" aria-label="Orb preview"></canvas>
       </div>
       <div class="side">
-        <div class="head">
-          <h1>Touch Point orb</h1>
-          <p class="lede">A light study for the Touch Point sconce. The glow stays dark until the puck docks, then rises and falls on the same brightness curve as the sconce's firmware.</p>
-        </div>
+        <h1>Touch Point orb</h1>
         <div id="ctl"></div>
+        <div class="bar">
+          <div class="row">
+            <button id="mScript" class="on">Scripted loop</button>
+            <button id="mLive">Live puck</button>
+            <button id="play">Pause</button>
+          </div>
+          <div class="row">
+            <button id="rec">Record loop</button>
+            <button id="png">Still PNG</button>
+            <button id="copy">Copy settings</button>
+          </div>
+        </div>
+        <div class="chart">
+          <canvas id="tl" aria-label="Puck distance and brightness over the loop"></canvas>
+          <div class="legend"><span><i style="background:#888"></i>Puck distance</span><span><i style="background:#f0a400"></i>Light</span><span>Drag to scrub</span><span id="msg" role="status"></span></div>
+        </div>
       </div>
     </div>
   </main>
@@ -160,7 +163,7 @@ const CTL=[
  {h:'Puck script',cls:'script'},
  ['approach','Approach',150,6000,50,v=>v<1000?v+' ms':(v/1000).toFixed(2)+' s'],['hold','Docked for',500,8000,100,v=>(v/1000).toFixed(1)+' s'],['leave','Pull away',150,1500,25,v=>v+' ms'],['loop','Loop length',3000,20000,500,v=>(v/1000).toFixed(1)+' s'],
  {h:'Puck',cls:'live'},['live','Distance',0,AWAY_MM,1,v=>v+' mm'],
- {h:'Undulation when fully lit'},
+ {h:'Undulation'},
  ['undAmt','Amount',0,30,1,v=>v+'%'],['undSpeed','Speed',5,150,1,v=>(v/100).toFixed(2)+' Hz'],
  {h:'Bloom'},
  ['x','Position X',-20,120,1,v=>v+'%'],['y','Position Y',-20,120,1,v=>v+'%'],['size','Size',20,160,1,v=>v+'%'],['soft','Softness',10,100,1,v=>v],
@@ -169,12 +172,14 @@ const CTL=[
 ];
 let liveMM=AWAY_MM;
 const ctl=document.getElementById('ctl');
-ctl.innerHTML=CTL.map(c=>{
- if(c.h)return `<h3 class="${c.cls||''}">${c.h}</h3>`;
- const [k,l]=c,cls=k==='live'?'c live':['approach','hold','leave','loop'].includes(k)?'c script':'c';
+const rowHTML=c=>{const [k,l]=c,cls=k==='live'?'c live':['approach','hold','leave','loop'].includes(k)?'c script':'c';
  if(typeof c[2]!=='number')return `<div class="${cls}"><label for="k-${k}">${l}</label><input type="color" id="k-${k}" data-k="${k}" value="${S[k]}"><output>${S[k]}</output></div>`;
  const v=k==='live'?liveMM:S[k];
- return `<div class="${cls}"><label for="k-${k}">${l}</label><input type="range" id="k-${k}" data-k="${k}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${v}"><output>${c[5](v)}</output></div>`;}).join('');
+ return `<div class="${cls}"><label for="k-${k}">${l}</label><input type="range" id="k-${k}" data-k="${k}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${v}"><output>${c[5](v)}</output></div>`;};
+const secs=[];CTL.forEach(c=>{if(c.h)secs.push({h:c,rows:[]});else secs[secs.length-1].rows.push(c);});
+const secHTML=x=>`<section class="sec ${x.h.cls||''}"><h3>${x.h.h}</h3>${x.rows.map(rowHTML).join('')}</section>`;
+const colB=['Bloom','Colour'];
+ctl.innerHTML=`<div class="col">${secs.filter(x=>!colB.includes(x.h.h)).map(secHTML).join('')}</div><div class="col">${secs.filter(x=>colB.includes(x.h.h)).map(secHTML).join('')}</div>`;
 ctl.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;const c=CTL.find(x=>x[0]===k);
  const v=el.type==='color'?el.value:+el.value;if(k==='live')liveMM=v;else S[k]=v;
  el.nextElementSibling.textContent=c&&c[5]?c[5](v):v;
